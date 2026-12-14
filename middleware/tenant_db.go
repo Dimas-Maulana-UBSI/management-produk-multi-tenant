@@ -2,7 +2,9 @@ package middleware
 
 import (
 	"context"
+	"management-produk/helper"
 	"management-produk/service"
+	"time"
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gofiber/fiber/v2"
@@ -24,9 +26,13 @@ func TenantMiddleware(tenantService service.TenantService) fiber.Handler {
 				"error": "Invalid API key",
 			})
 		}
-		ctx := context.WithValue(
-			c.UserContext(),
-			"db_name",
+
+		ctx,cancel := context.WithTimeout(c.UserContext(),5*time.Second)
+		defer cancel()
+
+		ctx = context.WithValue(
+			ctx,
+			helper.DBNameKey,
 			tenantInfo.DBName,
 		)
 

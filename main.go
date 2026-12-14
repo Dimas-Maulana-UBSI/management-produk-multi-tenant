@@ -16,6 +16,5 @@ func main() {
 	}
 
 	app := app.NewRouter()
-	app.Static("/", "./")
 	app.Listen(":" + port)
 }

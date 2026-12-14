@@ -1,18 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — TenantHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Syne', sans-serif; }
+
+        .bg-grid {
+            background-color: #0f172a;
+            background-image:
+                linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glow {
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.15), 0 0 80px rgba(14, 165, 233, 0.05);
+        }
+
+        .input-field {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            background: rgba(14, 165, 233, 0.08);
+            border-color: rgba(14, 165, 233, 0.5);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #0369a1);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3);
+        }
+
+        .card-enter {
+            animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feature-item {
+            animation: fadeIn 0.4s ease forwards;
+            opacity: 0;
+        }
+        .feature-item:nth-child(1) { animation-delay: 0.1s; }
+        .feature-item:nth-child(2) { animation-delay: 0.2s; }
+        .feature-item:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
 </head>
-<body>
-    <h1>Form Registrasi</h1>
-    <form action="/register" method="POST">
-        <label>Username:</label><br>
-        <input type="text" name="username" required><br><br>
+<body class="bg-grid min-h-screen flex items-center justify-center p-4">
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-sky-500 rounded-full opacity-5 blur-3xl pointer-events-none"></div>
 
-        <button type="submit">Daftar</button>
-    </form>
+    <div class="w-full max-w-md card-enter">
+
+        <!-- Logo / Brand -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 mb-4">
+                <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+            </div>
+            <h1 class="font-display text-2xl font-800 text-white tracking-tight">TenantHub</h1>
+            <p class="text-slate-400 text-sm mt-1">Multi-tenant product management</p>
+        </div>
+
+        <!-- Card -->
+        <div class="glow bg-slate-900/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8">
+            <div class="mb-6">
+                <h2 class="font-display text-xl font-700 text-white">Buat akun baru</h2>
+                <p class="text-slate-400 text-sm mt-1">Daftarkan tenant kamu secara gratis</p>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 mb-6 p-4 bg-sky-500/5 border border-sky-500/10 rounded-xl">
+                <div class="feature-item flex items-center gap-2 text-sm text-slate-400">
+                    <svg class="w-4 h-4 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Database terpisah per tenant
+                </div>
+                <div class="feature-item flex items-center gap-2 text-sm text-slate-400">
+                    <svg class="w-4 h-4 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    API key otomatis digenerate
+                </div>
+                <div class="feature-item flex items-center gap-2 text-sm text-slate-400">
+                    <svg class="w-4 h-4 text-sky-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Manajemen produk lengkap
+                </div>
+            </div>
+
+            <form action="/register" method="POST" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        required
+                        placeholder="Masukkan username"
+                        class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                        placeholder="Masukkan password"
+                        class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 text-sm"
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-display font-600 text-sm tracking-wide">
+                    Daftar Sekarang
+                </button>
+            </form>
+
+            <p class="text-center text-slate-500 text-sm mt-6">
+                Sudah punya akun?
+                <a href="/login" class="text-sky-400 hover:text-sky-300 font-medium transition-colors">Masuk di sini</a>
+            </p>
+        </div>
+
+    </div>
 </body>
 </html>

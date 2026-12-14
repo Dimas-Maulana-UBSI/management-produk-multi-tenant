@@ -18,7 +18,7 @@ func NewProdukRepository() ProdukRepository {
 }
 
 func (repository *ProdukRepositoryImpl) GetAllProduk(ctx context.Context, tx *sql.Tx, limit int, offset int) ([]domain.Produk, error) {
-	dbName := ctx.Value("db_name").(string)
+	dbName := ctx.Value(helper.DBNameKey).(string)
 
 	if err := helper.ValidateDBName(dbName); err != nil {
 		return nil, err
@@ -49,7 +49,7 @@ func (repository *ProdukRepositoryImpl) GetAllProduk(ctx context.Context, tx *sq
 }
 
 func (repository *ProdukRepositoryImpl) CreateProduk(ctx context.Context, tx *sql.Tx, produk domain.Produk) (domain.Produk, error) {
-	dbName := ctx.Value("db_name").(string)
+	dbName := ctx.Value(helper.DBNameKey).(string)
 	if err := helper.ValidateDBName(dbName); err != nil {
 		return domain.Produk{}, err
 	}
@@ -70,7 +70,7 @@ func (repository *ProdukRepositoryImpl) CreateProduk(ctx context.Context, tx *sq
 }
 
 func (repository *ProdukRepositoryImpl) GetById(ctx context.Context, tx *sql.Tx, IdProduk int) (domain.Produk, error) {
-	dbName := ctx.Value("db_name").(string)
+	dbName := ctx.Value(helper.DBNameKey).(string)
 	if err := helper.ValidateDBName(dbName); err != nil {
 		return domain.Produk{}, err
 	}
@@ -96,7 +96,7 @@ func (repository *ProdukRepositoryImpl) GetById(ctx context.Context, tx *sql.Tx,
 }
 
 func (repository *ProdukRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, idProduk int) error {
-	dbName := ctx.Value("db_name").(string)
+	dbName := ctx.Value(helper.DBNameKey).(string)
 	if err := helper.ValidateDBName(dbName); err != nil {
 		return err
 	}
@@ -119,7 +119,7 @@ func (repository *ProdukRepositoryImpl) Delete(ctx context.Context, tx *sql.Tx, 
 }
 
 func (repository *ProdukRepositoryImpl) Update(ctx context.Context, tx *sql.Tx, idProduk int, produk domain.Produk) (domain.Produk, error) {
-	dbName := ctx.Value("db_name").(string)
+	dbName := ctx.Value(helper.DBNameKey).(string)
 	if err := helper.ValidateDBName(dbName); err != nil {
 		return domain.Produk{}, err
 	}
@@ -144,7 +144,7 @@ func (repository *ProdukRepositoryImpl) Update(ctx context.Context, tx *sql.Tx, 
 
 func (repository *ProdukRepositoryImpl) CountProduk(ctx context.Context, tx *sql.Tx) (int, error) {
 
-	dbNameValue := ctx.Value("db_name")
+	dbNameValue := ctx.Value(helper.DBNameKey)
 	dbName, ok := dbNameValue.(string)
 	if !ok || dbName == "" {
 		return 0, errors.New("invalid db name")

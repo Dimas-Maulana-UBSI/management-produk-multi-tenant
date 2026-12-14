@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"management-produk/helper"
 	"management-produk/model/domain"
 
 	"github.com/DATA-DOG/go-sqlmock"
@@ -30,7 +31,7 @@ func TestGetAllProduk_Success(t *testing.T) {
 		t.Fatalf("begin tx: %v", err)
 	}
 
-	ctx := context.WithValue(context.Background(), "db_name", "db_test")
+	ctx := context.WithValue(context.Background(), helper.DBNameKey, "db_test")
 
 	limit := 10
 	offset := 0
@@ -70,7 +71,7 @@ func TestCreateProduk_Success(t *testing.T) {
 		t.Fatalf("begin tx: %v", err)
 	}
 
-	ctx := context.WithValue(context.Background(), "db_name", "db_test")
+	ctx := context.WithValue(context.Background(), helper.DBNameKey, "db_test")
 
 	produk := domain.Produk{Nama: "kucing", Harga: 6000000}
 	exec := "INSERT INTO db_test.produk(nama, harga, created_at) VALUES (?, ?, ?)"
@@ -106,7 +107,7 @@ func TestGetById_Update_Delete_Count_Success(t *testing.T) {
 		t.Fatalf("begin tx: %v", err)
 	}
 
-	ctx := context.WithValue(context.Background(), "db_name", "db_test")
+	ctx := context.WithValue(context.Background(), helper.DBNameKey, "db_test")
 
 	// GetById
 	getQuery := "SELECT id, nama, harga, created_at FROM db_test.produk WHERE id = ?"
